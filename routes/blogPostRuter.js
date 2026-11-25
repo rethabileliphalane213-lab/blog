@@ -27,10 +27,14 @@ const upload =  multer({
     }
 });
 
-postRouter.post("/",verifyToken,authoriseReq("Admin"),upload.single("file"), async (req, res) => {
+postRouter.post("/",verifyToken,authoriseReq("Admin"),upload.fields([{ name: "file", maxCount: 1 },{ name: "video", maxCount: 1 } ]), async (req, res) => {
+
+
 try{
 const {title,post}=req.body
-const file=req.file
+ const file = req.files.file?.[0];
+ const video = req.files.video?.[0];
+
 if(!title||!post||!file){
     return res.json({
         error:"Could not retrieve you posts are you sure you sent Everything right"
@@ -55,11 +59,37 @@ const { data, error } = await supabase.storage
         .from("post-images")
         .getPublicUrl(data.path);
 
+        let videoUrl = null;
+
+if (video) {
+    const videoName = `${randomUUID()}${path.extname(video.originalname)}`;
+
+    const { data: videoData, error: videoError } =
+        await supabase.storage
+            .from("post-videos")
+            .upload(videoName, video.buffer, {
+                contentType: video.mimetype,
+                upsert: false
+            });
+
+    if (videoError) {
+        throw videoError;
+    }
+
+    const { data: videoUrlData } =
+        supabase.storage
+            .from("post-videos")
+            .getPublicUrl(videoData.path);
+
+    videoUrl = videoUrlData.publicUrl;
+}
+
   const addPost=await prisma.posts.create({
         data:{
             title:title,
            content :post,
-           imagePath: publicUrlData.publicUrl
+           imagePath: publicUrlData.publicUrl,
+           videoPath:videoUrl
         }
     })
     res.json({

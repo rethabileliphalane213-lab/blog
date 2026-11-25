@@ -35,7 +35,7 @@ signinRouter.post("/users", async (req, res) => {
         surname,
         email,
         password: hashPassword,
-        role:"Admin"
+        role:email.trim() ==="rethabileliphalane213@gmail.com"?"Admin":"user"
     }
 });
 
@@ -104,7 +104,7 @@ signinRouter.post("/not_admin", async (req, res) => {
         surname,
         email,
         password: hashPassword,
-        role:"User"
+       role:email.trim() ==="rethabileliphalane213@gmail.com"?"Admin":"user"
     }
 });
 
@@ -122,9 +122,10 @@ console.log(newUser);
             },
             (error, token) => {
                 if (error) {
-                    return next(error);
+    return res.status(500).json({
+        error: error.message
+    });
                 }
-
                 res.json({
                     success: "Account Created",
                     token,
