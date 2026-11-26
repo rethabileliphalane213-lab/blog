@@ -92,7 +92,8 @@ loginRouter.post("/users", async (req, res, next) => {
                     token,
                     user: {
                         name: user.name,
-                        surname: user.surname
+                        surname: user.surname,
+                        role: newUser.role
                     }
                 });
             }

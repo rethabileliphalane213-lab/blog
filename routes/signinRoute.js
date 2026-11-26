@@ -61,7 +61,8 @@ console.log(newUser);
                     token,
                     user: {
                         name: newUser.name,
-                        surname: newUser.surname
+                        surname: newUser.surname,
+                        role: newUser.role
                     }
                 });
             }
@@ -131,7 +132,8 @@ console.log(newUser);
                     token,
                     user: {
                         name: newUser.name,
-                        surname: newUser.surname
+                        surname: newUser.surname,
+                         role: newUser.role
                     }
                 });
             }
