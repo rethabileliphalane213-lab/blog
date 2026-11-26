@@ -19,12 +19,21 @@ const upload =  multer({
         fileSize: 5 * 1024 * 1024
     },
     fileFilter: (req, file, cb) => {
-        if (!file.mimetype.startsWith("image/")) {
-            return cb(new Error("Only images are allowed"));
-        }
 
-        cb(null, true);
+    if (file.fieldname === "file") {
+        if (!file.mimetype.startsWith("image/")) {
+            return cb(new Error("Only images are allowed for the cover image"));
+        }
     }
+
+    if (file.fieldname === "video") {
+        if (!file.mimetype.startsWith("video/")) {
+            return cb(new Error("Only videos are allowed for the video"));
+        }
+    }
+
+    cb(null, true);
+}
 });
 
 postRouter.post("/",verifyToken,authoriseReq("Admin"),upload.fields([{ name: "file", maxCount: 1 },{ name: "video", maxCount: 1 } ]), async (req, res) => {
