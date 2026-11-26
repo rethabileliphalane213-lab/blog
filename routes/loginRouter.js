@@ -93,7 +93,7 @@ loginRouter.post("/users", async (req, res, next) => {
                     user: {
                         name: user.name,
                         surname: user.surname,
-                        role: newUser.role
+                        role: user.role
                     }
                 });
             }
