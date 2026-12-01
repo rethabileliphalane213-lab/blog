@@ -2,6 +2,7 @@ import express from "express";
 import bcrypt from "bcryptjs";
 import { Strategy } from "passport-local";
 import passport from "passport";
+import multer from "multer";
 import "dotenv/config";
 
 import path from "path";
@@ -35,6 +36,24 @@ app.get("/", (req, res) => {
 app.use("/signin", signinRouter);
 app.use("/login", loginRouter);
 app.use("/post",uploadRouter)
+
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        if (err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({
+                error: "File is too large. Maximum file size is 50 MB."
+            });
+        }
+    }
+
+    if (err) {
+        return res.status(400).json({
+            error: err.message
+        });
+    }
+
+    next(err);
+});
 
 
 const port = process.env.PORT || 4000;
