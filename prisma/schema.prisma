@@ -25,6 +25,8 @@ model Posts {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   imagePath String    @db.Text
+  videoPath String    @db.Text
+
 
   comments Comment[]
 }
