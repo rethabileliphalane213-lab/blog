@@ -5,7 +5,7 @@ import bcryptjs from  "bcryptjs"
 import jsonwebtoken from "jsonwebtoken"
 
 import bcrypt from "bcryptjs"
-const {Resend}=require("resend")
+import { Resend } from "resend"
 
 
 
@@ -17,12 +17,6 @@ import verifyToken from "./verifyToken.js"
 
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-
-
-
-
-
-
 
 const loginRouter = Router();
 
